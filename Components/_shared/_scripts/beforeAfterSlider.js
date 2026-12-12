@@ -35,4 +35,7 @@
 }
 
 // Initialisation
-initComparisonSlider(document.querySelector('.comparison-slider'));
+document.querySelectorAll('.comparison-slider').forEach(initComparisonSlider);
+
+/* initComparisonSlider(document.querySelector('.comparison-slider'));
+ */
