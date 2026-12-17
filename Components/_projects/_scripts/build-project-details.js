@@ -13,7 +13,8 @@
  *
  * Sections rendered (each maps a config "...TargetDivId" + "...HtmlUrl")
  * ---------------------------------------------------------------------
- *   hero            Hidden if HeroImage is blank.
+ *   hero            Always visible. If HeroImage is blank, the hero renders
+ *                   without its background image (console warning logged).
  *   breadcrumb      Always visible.
  *   aag             At a Glance cards. Always visible; individual cards
  *                   hidden per the card-ID rule (see HIDE RULES below).
@@ -547,13 +548,20 @@
     showSection(section.div);
   }
 
+  /**
+   * The hero is ALWAYS rendered so the page layout stays correct. If
+   * HeroImage is blank, the background <img> is removed (rather than left
+   * pointing at the bare folder URL), so there is no 404 request and no
+   * broken-image icon or alt text showing behind the overlay. The Content
+   * Manager is expected to add the image before publishing.
+   */
   function renderHero(section, record) {
-    if (isBlank(record.HeroImage)) {
-      console.log(LOG + " HeroImage is blank - hero hidden.");
-      hideSection(section.div);
-      return;
-    }
     renderStandard(section, record);
+
+    if (isBlank(record.HeroImage)) {
+      console.warn(LOG + " HeroImage is blank - hero rendered without a background image.");
+      section.div.querySelectorAll(".custom-hero-bg img").forEach(function (img) { img.remove(); });
+    }
   }
 
   function renderMap(section, record) {
